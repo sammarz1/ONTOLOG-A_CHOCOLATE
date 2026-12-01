@@ -1,0 +1,234 @@
+# Consultas independientes: copiar y ejecutar un bloque cada vez.
+# No ejecutar todo el archivo como una sola consulta SPARQL.
+
+# CQ01 | Filas esperadas en los datos de ejemplo: 3
+# ¿Qué tipos de chocolate existen?
+PREFIX ct: <https://example.org/chocolate-tasting#>
+PREFIX foodon: <http://purl.obolibrary.org/obo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lime: <http://www.w3.org/ns/lemon/lime#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?tipo ?nombre WHERE { ?tipo rdfs:subClassOf ct:Chocolate ; rdfs:label ?nombre . FILTER(LANG(?nombre)="es") FILTER(?tipo IN (ct:DarkChocolate,ct:MilkChocolate,ct:WhiteChocolate)) } ORDER BY ?nombre
+
+# =================================================================
+
+# CQ02 | Filas esperadas en los datos de ejemplo: 1
+# ¿Qué chocolates tienen más de 70 % de cacao?
+PREFIX ct: <https://example.org/chocolate-tasting#>
+PREFIX foodon: <http://purl.obolibrary.org/obo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lime: <http://www.w3.org/ns/lemon/lime#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?nombre ?cacao WHERE { ?ch ct:hasProductName ?nombre ; ct:hasCocoaPercentage ?cacao . FILTER(?cacao > 70) } ORDER BY DESC(?cacao)
+
+# =================================================================
+
+# CQ03 | Filas esperadas en los datos de ejemplo: 2
+# ¿Qué catadores han participado en una cata?
+PREFIX ct: <https://example.org/chocolate-tasting#>
+PREFIX foodon: <http://purl.obolibrary.org/obo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lime: <http://www.w3.org/ns/lemon/lime#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?sesion ?nombre WHERE { ?s ct:hasParticipant/foaf:name ?nombre ; rdfs:label ?sesion . FILTER(LANG(?sesion)="es") } ORDER BY ?nombre
+
+# =================================================================
+
+# CQ04 | Filas esperadas en los datos de ejemplo: 4
+# ¿Qué chocolates se han evaluado en una sesión?
+PREFIX ct: <https://example.org/chocolate-tasting#>
+PREFIX foodon: <http://purl.obolibrary.org/obo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lime: <http://www.w3.org/ns/lemon/lime#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?sesion ?chocolate WHERE { ?e ct:inSession ?s ; ct:evaluatesChocolate/ct:hasProductName ?chocolate . ?s rdfs:label ?sesion . FILTER(LANG(?sesion)="es") } ORDER BY ?chocolate
+
+# =================================================================
+
+# CQ05 | Filas esperadas en los datos de ejemplo: 6
+# ¿Qué características sensoriales se han evaluado?
+PREFIX ct: <https://example.org/chocolate-tasting#>
+PREFIX foodon: <http://purl.obolibrary.org/obo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lime: <http://www.w3.org/ns/lemon/lime#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?atributo WHERE { ?e ct:evaluatesAttribute/rdfs:label ?atributo . FILTER(LANG(?atributo)="es") } ORDER BY ?atributo
+
+# =================================================================
+
+# CQ06 | Filas esperadas en los datos de ejemplo: 2
+# ¿Qué chocolate tiene la mayor puntuación media de sabor (incluidos empates)?
+PREFIX ct: <https://example.org/chocolate-tasting#>
+PREFIX foodon: <http://purl.obolibrary.org/obo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lime: <http://www.w3.org/ns/lemon/lime#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?chocolate ?media WHERE { { SELECT ?chocolate (AVG(?v) AS ?media) WHERE { ?e ct:evaluatesAttribute ct:Flavor ; ct:evaluatesChocolate/ct:hasProductName ?chocolate ; ct:hasScore ?v } GROUP BY ?chocolate } { SELECT (MAX(?m) AS ?maximo) WHERE { { SELECT ?p (AVG(?s) AS ?m) WHERE { ?x ct:evaluatesAttribute ct:Flavor ; ct:evaluatesChocolate ?p ; ct:hasScore ?s } GROUP BY ?p } } } FILTER(?media = ?maximo) } ORDER BY ?chocolate
+
+# =================================================================
+
+# CQ07 | Filas esperadas en los datos de ejemplo: 1
+# ¿Qué chocolates han obtenido alguna puntuación de aroma superior a 8?
+PREFIX ct: <https://example.org/chocolate-tasting#>
+PREFIX foodon: <http://purl.obolibrary.org/obo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lime: <http://www.w3.org/ns/lemon/lime#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?chocolate WHERE { ?e ct:evaluatesAttribute ct:Aroma ; ct:evaluatesChocolate/ct:hasProductName ?chocolate ; ct:hasScore ?v . FILTER(?v > 8) } ORDER BY ?chocolate
+
+# =================================================================
+
+# CQ08 | Filas esperadas en los datos de ejemplo: 48
+# ¿Qué evaluaciones ha realizado cada catador?
+PREFIX ct: <https://example.org/chocolate-tasting#>
+PREFIX foodon: <http://purl.obolibrary.org/obo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lime: <http://www.w3.org/ns/lemon/lime#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?catador ?chocolate ?atributo ?puntos WHERE { ?e ct:performedBy/foaf:name ?catador ; ct:evaluatesChocolate/ct:hasProductName ?chocolate ; ct:evaluatesAttribute/rdfs:label ?atributo ; ct:hasScore ?puntos . FILTER(LANG(?atributo)="es") } ORDER BY ?catador ?chocolate ?atributo
+
+# =================================================================
+
+# CQ09 | Filas esperadas en los datos de ejemplo: 4
+# ¿Qué chocolates presentan mayor amargor medio?
+PREFIX ct: <https://example.org/chocolate-tasting#>
+PREFIX foodon: <http://purl.obolibrary.org/obo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lime: <http://www.w3.org/ns/lemon/lime#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?chocolate (AVG(?v) AS ?media) WHERE { ?e ct:evaluatesAttribute ct:Bitterness ; ct:evaluatesChocolate/ct:hasProductName ?chocolate ; ct:hasScore ?v } GROUP BY ?chocolate ORDER BY DESC(?media) ?chocolate
+
+# =================================================================
+
+# CQ10 | Filas esperadas en los datos de ejemplo: 4
+# ¿Cuál es la traducción al inglés de los cuatro conceptos?
+PREFIX ct: <https://example.org/chocolate-tasting#>
+PREFIX foodon: <http://purl.obolibrary.org/obo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lime: <http://www.w3.org/ns/lemon/lime#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?concepto ?es ?en WHERE { ?t a vartrans:Translation ; vartrans:source ?s ; vartrans:target ?d . ?s ontolex:reference ?concepto . ?d ontolex:reference ?concepto . ?a ontolex:sense ?s ; ontolex:canonicalForm/ontolex:writtenRep ?es . ?b ontolex:sense ?d ; ontolex:canonicalForm/ontolex:writtenRep ?en . FILTER(LANG(?es)="es" && LANG(?en)="en") } ORDER BY ?es
+
+# =================================================================
+
+# CQ11 | Filas esperadas en los datos de ejemplo: 13
+# ¿Qué ingredientes declara cada chocolate?
+PREFIX ct: <https://example.org/chocolate-tasting#>
+PREFIX foodon: <http://purl.obolibrary.org/obo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lime: <http://www.w3.org/ns/lemon/lime#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?chocolate ?ingrediente WHERE { ?p ct:hasProductName ?chocolate ; ct:hasIngredient/rdfs:label ?ingrediente . FILTER(LANG(?ingrediente)="es") } ORDER BY ?chocolate ?ingrediente
+
+# =================================================================
+
+# CQ12 | Filas esperadas en los datos de ejemplo: 8
+# ¿Cuál es la preferencia de sabor individual? (ranking, no compra real)
+PREFIX ct: <https://example.org/chocolate-tasting#>
+PREFIX foodon: <http://purl.obolibrary.org/obo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lime: <http://www.w3.org/ns/lemon/lime#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?catador ?chocolate ?sabor WHERE { ?e ct:performedBy/foaf:name ?catador ; ct:evaluatesChocolate/ct:hasProductName ?chocolate ; ct:evaluatesAttribute ct:Flavor ; ct:hasScore ?sabor } ORDER BY ?catador DESC(?sabor) ?chocolate
+
+# =================================================================
+
+# CQ13 | Filas esperadas en los datos de ejemplo: 1
+# ¿Qué método se ha usado y en qué fecha?
+PREFIX ct: <https://example.org/chocolate-tasting#>
+PREFIX foodon: <http://purl.obolibrary.org/obo/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX vartrans: <http://www.w3.org/ns/lemon/vartrans#>
+PREFIX lime: <http://www.w3.org/ns/lemon/lime#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?fecha ?metodo WHERE { ?e ct:inSession/ct:hasDate ?fecha ; ct:usesMethod/rdfs:label ?metodo . FILTER(LANG(?metodo)="es") } ORDER BY ?fecha

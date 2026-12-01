@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:lime="http://www.w3.org/ns/lemon/lime#"
+   xmlns:ontolex="http://www.w3.org/ns/lemon/ontolex#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:vartrans="http://www.w3.org/ns/lemon/vartrans#"
+>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#translation_TastingSession">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/vartrans#Translation"/>
+    <vartrans:source rdf:resource="https://example.org/chocolate-tasting#sense_TastingSession_es"/>
+    <vartrans:target rdf:resource="https://example.org/chocolate-tasting#sense_TastingSession_en"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#Lexicon_en">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/lime#Lexicon"/>
+    <lime:language>en</lime:language>
+    <lime:entry rdf:resource="https://example.org/chocolate-tasting#entry_Chocolate_en"/>
+    <lime:entry rdf:resource="https://example.org/chocolate-tasting#entry_Taster_en"/>
+    <lime:entry rdf:resource="https://example.org/chocolate-tasting#entry_SensoryEvaluation_en"/>
+    <lime:entry rdf:resource="https://example.org/chocolate-tasting#entry_TastingSession_en"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#translation_SensoryEvaluation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/vartrans#Translation"/>
+    <vartrans:source rdf:resource="https://example.org/chocolate-tasting#sense_SensoryEvaluation_es"/>
+    <vartrans:target rdf:resource="https://example.org/chocolate-tasting#sense_SensoryEvaluation_en"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#TastingSession">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#form_SensoryEvaluation_en">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#Form"/>
+    <ontolex:writtenRep xml:lang="en">sensory evaluation</ontolex:writtenRep>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#entry_Taster_es">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalEntry"/>
+    <ontolex:canonicalForm rdf:resource="https://example.org/chocolate-tasting#form_Taster_es"/>
+    <ontolex:sense rdf:resource="https://example.org/chocolate-tasting#sense_Taster_es"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting/TastingLexicon">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <dcterms:title xml:lang="es">Léxico bilingüe de catas</dcterms:title>
+    <dcterms:title xml:lang="en">Bilingual tasting lexicon</dcterms:title>
+    <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+    <rdfs:comment xml:lang="en">This work is licensed under the Creative Commons Attribution 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/ or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</rdfs:comment>
+    <owl:versionInfo>2.0.0-imports-pendientes-de-validacion</owl:versionInfo>
+    <owl:imports rdf:resource="https://example.org/chocolate-tasting/SensoryEvaluation"/>
+    <owl:imports rdf:resource="http://www.w3.org/ns/lemon/ontolex"/>
+    <owl:imports rdf:resource="http://www.w3.org/ns/lemon/vartrans"/>
+    <owl:imports rdf:resource="http://www.w3.org/ns/lemon/lime"/>
+    <dcterms:source rdf:resource="https://www.w3.org/2016/05/ontolex/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#sense_TastingSession_es">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalSense"/>
+    <ontolex:reference rdf:resource="https://example.org/chocolate-tasting#TastingSession"/>
+    <vartrans:translation rdf:resource="https://example.org/chocolate-tasting#sense_TastingSession_en"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#Lexicon_es">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/lime#Lexicon"/>
+    <lime:language>es</lime:language>
+    <lime:entry rdf:resource="https://example.org/chocolate-tasting#entry_Chocolate_es"/>
+    <lime:entry rdf:resource="https://example.org/chocolate-tasting#entry_Taster_es"/>
+    <lime:entry rdf:resource="https://example.org/chocolate-tasting#entry_SensoryEvaluation_es"/>
+    <lime:entry rdf:resource="https://example.org/chocolate-tasting#entry_TastingSession_es"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#Taster">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#entry_TastingSession_es">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalEntry"/>
+    <ontolex:canonicalForm rdf:resource="https://example.org/chocolate-tasting#form_TastingSession_es"/>
+    <ontolex:sense rdf:resource="https://example.org/chocolate-tasting#sense_TastingSession_es"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#sense_Taster_es">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalSense"/>
+    <ontolex:reference rdf:resource="https://example.org/chocolate-tasting#Taster"/>
+    <vartrans:translation rdf:resource="https://example.org/chocolate-tasting#sense_Taster_en"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#sense_Chocolate_en">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalSense"/>
+    <ontolex:reference rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#entry_Chocolate_es">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalEntry"/>
+    <ontolex:canonicalForm rdf:resource="https://example.org/chocolate-tasting#form_Chocolate_es"/>
+    <ontolex:sense rdf:resource="https://example.org/chocolate-tasting#sense_Chocolate_es"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#sense_TastingSession_en">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalSense"/>
+    <ontolex:reference rdf:resource="https://example.org/chocolate-tasting#TastingSession"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#entry_SensoryEvaluation_es">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalEntry"/>
+    <ontolex:canonicalForm rdf:resource="https://example.org/chocolate-tasting#form_SensoryEvaluation_es"/>
+    <ontolex:sense rdf:resource="https://example.org/chocolate-tasting#sense_SensoryEvaluation_es"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#form_TastingSession_en">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#Form"/>
+    <ontolex:writtenRep xml:lang="en">tasting session</ontolex:writtenRep>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#translation_Chocolate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/vartrans#Translation"/>
+    <vartrans:source rdf:resource="https://example.org/chocolate-tasting#sense_Chocolate_es"/>
+    <vartrans:target rdf:resource="https://example.org/chocolate-tasting#sense_Chocolate_en"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#sense_Chocolate_es">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalSense"/>
+    <ontolex:reference rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+    <vartrans:translation rdf:resource="https://example.org/chocolate-tasting#sense_Chocolate_en"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#entry_Chocolate_en">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalEntry"/>
+    <ontolex:canonicalForm rdf:resource="https://example.org/chocolate-tasting#form_Chocolate_en"/>
+    <ontolex:sense rdf:resource="https://example.org/chocolate-tasting#sense_Chocolate_en"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#entry_Taster_en">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalEntry"/>
+    <ontolex:canonicalForm rdf:resource="https://example.org/chocolate-tasting#form_Taster_en"/>
+    <ontolex:sense rdf:resource="https://example.org/chocolate-tasting#sense_Taster_en"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#sense_SensoryEvaluation_es">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalSense"/>
+    <ontolex:reference rdf:resource="https://example.org/chocolate-tasting#SensoryEvaluation"/>
+    <vartrans:translation rdf:resource="https://example.org/chocolate-tasting#sense_SensoryEvaluation_en"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#entry_TastingSession_en">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalEntry"/>
+    <ontolex:canonicalForm rdf:resource="https://example.org/chocolate-tasting#form_TastingSession_en"/>
+    <ontolex:sense rdf:resource="https://example.org/chocolate-tasting#sense_TastingSession_en"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#form_Taster_en">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#Form"/>
+    <ontolex:writtenRep xml:lang="en">taster</ontolex:writtenRep>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#sense_SensoryEvaluation_en">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalSense"/>
+    <ontolex:reference rdf:resource="https://example.org/chocolate-tasting#SensoryEvaluation"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#entry_SensoryEvaluation_en">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalEntry"/>
+    <ontolex:canonicalForm rdf:resource="https://example.org/chocolate-tasting#form_SensoryEvaluation_en"/>
+    <ontolex:sense rdf:resource="https://example.org/chocolate-tasting#sense_SensoryEvaluation_en"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#SensoryEvaluation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#sense_Taster_en">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#LexicalSense"/>
+    <ontolex:reference rdf:resource="https://example.org/chocolate-tasting#Taster"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#form_TastingSession_es">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#Form"/>
+    <ontolex:writtenRep xml:lang="es">sesión de cata</ontolex:writtenRep>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#translation_Taster">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/vartrans#Translation"/>
+    <vartrans:source rdf:resource="https://example.org/chocolate-tasting#sense_Taster_es"/>
+    <vartrans:target rdf:resource="https://example.org/chocolate-tasting#sense_Taster_en"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#form_Chocolate_en">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#Form"/>
+    <ontolex:writtenRep xml:lang="en">chocolate</ontolex:writtenRep>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#form_Chocolate_es">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#Form"/>
+    <ontolex:writtenRep xml:lang="es">chocolate</ontolex:writtenRep>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#form_SensoryEvaluation_es">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#Form"/>
+    <ontolex:writtenRep xml:lang="es">evaluación sensorial</ontolex:writtenRep>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#Chocolate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#form_Taster_es">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+    <rdf:type rdf:resource="http://www.w3.org/ns/lemon/ontolex#Form"/>
+    <ontolex:writtenRep xml:lang="es">catador</ontolex:writtenRep>
+  </rdf:Description>
+</rdf:RDF>

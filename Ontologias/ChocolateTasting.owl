@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#MilkChocolate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Chocolate con leche</rdfs:label>
+    <rdfs:label xml:lang="en">Milk chocolate</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FOODON_03543037"/>
+    <rdfs:comment xml:lang="es">Chocolate clasificado como chocolate con leche.</rdfs:comment>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#WhiteChocolate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#ProfessionalTaster">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Catador profesional</rdfs:label>
+    <rdfs:label xml:lang="en">Professional taster</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/chocolate-tasting#Taster"/>
+    <rdfs:comment xml:lang="es">Catador con experiencia profesional en evaluación sensorial.</rdfs:comment>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#AmateurTaster"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#DarkChocolate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Chocolate negro</rdfs:label>
+    <rdfs:label xml:lang="en">Dark chocolate</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FOODON_03303588"/>
+    <rdfs:comment xml:lang="es">Chocolate negro sin clasificación porcentual automática.</rdfs:comment>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#MilkChocolate"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#WhiteChocolate"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#Taster">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Catador</rdfs:label>
+    <rdfs:label xml:lang="en">Taster</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://xmlns.com/foaf/0.1/Person"/>
+    <rdfs:comment xml:lang="es">Persona que realiza evaluaciones sensoriales.</rdfs:comment>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#TastingSession"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Ingredient"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#WhiteChocolate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Chocolate blanco</rdfs:label>
+    <rdfs:label xml:lang="en">White chocolate</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FOODON_03543041"/>
+    <rdfs:comment xml:lang="es">Chocolate blanco con manteca de cacao.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nd7c87779b57c4fd3a555936b0bff58ea">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/chocolate-tasting#hasCocoaPercentage"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#TastingSession">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Sesión de cata</rdfs:label>
+    <rdfs:label xml:lang="en">Tasting session</rdfs:label>
+    <rdfs:comment xml:lang="es">Evento delimitado en el que participan catadores y se evalúan productos.</rdfs:comment>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Ingredient"/>
+    <rdfs:subClassOf rdf:nodeID="N2e0af826cda24f98af4f3616e70d6a3b"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#Chocolate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Chocolate</rdfs:label>
+    <rdfs:label xml:lang="en">Chocolate</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/FOODON_03543033"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/FeatureOfInterest"/>
+    <rdfs:subClassOf rdf:nodeID="Nd7c87779b57c4fd3a555936b0bff58ea"/>
+    <rdfs:subClassOf rdf:nodeID="Nf92feb6de5b242d89e7f18f0070394aa"/>
+    <rdfs:subClassOf rdf:nodeID="N3a6e43de3be44ea3b67bddcdaea371bb"/>
+    <rdfs:comment xml:lang="es">Producto de chocolate considerado en una sesión de cata.</rdfs:comment>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Taster"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#TastingSession"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Ingredient"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3a6e43de3be44ea3b67bddcdaea371bb">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/chocolate-tasting#hasProductName"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#hasCocoaPercentage">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">porcentaje de cacao</rdfs:label>
+    <rdfs:label xml:lang="en">cocoa percentage</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+    <rdfs:range rdf:resource="https://example.org/chocolate-tasting#CocoaPercentage"/>
+    <rdfs:comment xml:lang="es">Porcentaje declarado de componentes de cacao; incluye manteca de cacao. No determina automáticamente el tipo de chocolate.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#hasDate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">fecha y hora</rdfs:label>
+    <rdfs:label xml:lang="en">date and time</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/chocolate-tasting#TastingSession"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#hasProductName">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">nombre del producto</rdfs:label>
+    <rdfs:label xml:lang="en">product name</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#hasIngredient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">tiene ingrediente</rdfs:label>
+    <rdfs:label xml:lang="en">has ingredient</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+    <rdfs:range rdf:resource="https://example.org/chocolate-tasting#Ingredient"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#AmateurTaster">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Catador aficionado</rdfs:label>
+    <rdfs:label xml:lang="en">Amateur taster</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/chocolate-tasting#Taster"/>
+    <rdfs:comment xml:lang="es">Catador sin condición profesional en este estudio.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#CocoaPercentage">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:equivalentClass rdf:nodeID="N2d7e4dbbf10346ffbd1b64d8caf20054"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting/ChocolateTasting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <dcterms:title xml:lang="es">Productos y participantes de catas de chocolate</dcterms:title>
+    <dcterms:title xml:lang="en">Chocolate tasting products and participants</dcterms:title>
+    <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+    <rdfs:comment xml:lang="en">This work is licensed under the Creative Commons Attribution 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/ or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</rdfs:comment>
+    <owl:versionInfo>2.0.0-imports-pendientes-de-validacion</owl:versionInfo>
+    <owl:imports rdf:resource="http://purl.obolibrary.org/obo/foodon.owl"/>
+    <owl:imports rdf:resource="http://www.w3.org/ns/sosa/"/>
+    <owl:imports rdf:resource="http://xmlns.com/foaf/0.1/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#hasParticipant">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">tiene participante</rdfs:label>
+    <rdfs:label xml:lang="en">has participant</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/chocolate-tasting#TastingSession"/>
+    <rdfs:range rdf:resource="https://example.org/chocolate-tasting#Taster"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#hasOrigin">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">origen del cacao</rdfs:label>
+    <rdfs:label xml:lang="en">cocoa origin</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#Ingredient">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Ingrediente</rdfs:label>
+    <rdfs:label xml:lang="en">Ingredient</rdfs:label>
+    <rdfs:comment xml:lang="es">Componente declarado en la formulación ficticia del producto.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf92feb6de5b242d89e7f18f0070394aa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/chocolate-tasting#hasOrigin"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N63a5e21adeba451c847a975399a6d570">
+    <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">100.0</xsd:maxInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2e0af826cda24f98af4f3616e70d6a3b">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/chocolate-tasting#hasDate"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N3819a84188a649f0845bd56b0a1343c5">
+    <rdf:first rdf:nodeID="N23a4be6facae4b77a1cbdc16e679da52"/>
+    <rdf:rest rdf:nodeID="N8cc5b59b3722412dbcec8ed2981fc9c4"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N8cc5b59b3722412dbcec8ed2981fc9c4">
+    <rdf:first rdf:nodeID="N63a5e21adeba451c847a975399a6d570"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N2d7e4dbbf10346ffbd1b64d8caf20054">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:withRestrictions rdf:nodeID="N3819a84188a649f0845bd56b0a1343c5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N23a4be6facae4b77a1cbdc16e679da52">
+    <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.0</xsd:minInclusive>
+  </rdf:Description>
+</rdf:RDF>

@@ -1,0 +1,11 @@
+Desarrollo propio: Creative Commons Attribution 4.0 International (CC BY 4.0).
+This work is licensed under the Creative Commons Attribution 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/ or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+Texto legal: https://creativecommons.org/licenses/by/4.0/legalcode
+Autoría: completar la atribución académica con los datos reales del estudiante; no se ha inventado un nombre.
+
+Recursos externos referenciados (no se redistribuyen sus ontologías completas):
+FoodOn — FoodOn Consortium, CC BY 4.0, https://github.com/FoodOntology/foodon/blob/master/LICENSE.txt
+SOSA — W3C y autores de Semantic Sensor Network Ontology, https://www.w3.org/TR/vocab-ssn-2017/
+FOAF — Dan Brickley y Libby Miller, https://xmlns.com/foaf/spec/
+OntoLex-lemon — W3C Ontology-Lexica Community Group y autores, https://www.w3.org/2016/05/ontolex/
+Se respetan las condiciones originales de los recursos externos; la licencia anterior se aplica al desarrollo propio, no modifica licencias de terceros.

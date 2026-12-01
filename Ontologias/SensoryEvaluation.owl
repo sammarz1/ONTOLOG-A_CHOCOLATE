@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dcterms="http://purl.org/dc/terms/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+>
+  <rdf:Description rdf:nodeID="Ne25739f7aa3744bebe91444a46b32ca0">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/chocolate-tasting#usesMethod"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#performedBy">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">realizada por</rdfs:label>
+    <rdfs:label xml:lang="en">performed by</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/chocolate-tasting#SensoryEvaluation"/>
+    <rdfs:range rdf:resource="https://example.org/chocolate-tasting#HumanSensorySensor"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/madeBySensor"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#hasComments">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">observaciones</rdfs:label>
+    <rdfs:label xml:lang="en">comments</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/chocolate-tasting#SensoryEvaluation"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6691a7b3817d40eeacf7b0dee328a134">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/chocolate-tasting#evaluatesAttribute"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#HumanSensorySensor">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Catador en rol de observador</rdfs:label>
+    <rdfs:label xml:lang="en">Human sensory observer</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/chocolate-tasting#Taster"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Sensor"/>
+    <rdfs:comment xml:lang="es">Persona que actúa como sensor humano durante una observación; no todo catador tiene que ejercer este rol.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N266fa18e563d4c78b7c336265485cc61">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/chocolate-tasting#evaluatesChocolate"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#hasScore">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="es">puntuación</rdfs:label>
+    <rdfs:label xml:lang="en">score</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/chocolate-tasting#SensoryEvaluation"/>
+    <rdfs:range rdf:resource="https://example.org/chocolate-tasting#ScoreValue"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/hasSimpleResult"/>
+    <rdfs:comment xml:lang="es">Valor decimal de 1 a 10 según el tipo de atributo.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#Chocolate">
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Taster"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#TastingSession"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Ingredient"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#SensoryEvaluation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Evaluación sensorial</rdfs:label>
+    <rdfs:label xml:lang="en">Sensory evaluation</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Observation"/>
+    <rdfs:subClassOf rdf:nodeID="N266fa18e563d4c78b7c336265485cc61"/>
+    <rdfs:subClassOf rdf:nodeID="N7860380b5d6a4a9fb9118cfb5af2da47"/>
+    <rdfs:subClassOf rdf:nodeID="N6691a7b3817d40eeacf7b0dee328a134"/>
+    <rdfs:subClassOf rdf:nodeID="Ne25739f7aa3744bebe91444a46b32ca0"/>
+    <rdfs:subClassOf rdf:nodeID="N312e59bb50254ca4a9e3b530110014f8"/>
+    <rdfs:subClassOf rdf:nodeID="N843e562e973141e0b932be4901cf81a6"/>
+    <rdfs:comment xml:lang="es">Observación de un atributo de un producto por un catador en una sesión, con un resultado único.</rdfs:comment>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#SensoryAttribute"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#TastingMethod"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Taster"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#TastingSession"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Ingredient"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#inSession">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">pertenece a sesión</rdfs:label>
+    <rdfs:label xml:lang="en">in session</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/chocolate-tasting#SensoryEvaluation"/>
+    <rdfs:range rdf:resource="https://example.org/chocolate-tasting#TastingSession"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#evaluatesAttribute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">evalúa atributo</rdfs:label>
+    <rdfs:label xml:lang="en">evaluates attribute</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/chocolate-tasting#SensoryEvaluation"/>
+    <rdfs:range rdf:resource="https://example.org/chocolate-tasting#SensoryAttribute"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/observedProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7af5634b51384213a69e1f047be97d31">
+    <rdf:first rdf:nodeID="N05332fe62ef94225be75f1dab289cde6"/>
+    <rdf:rest rdf:nodeID="Nc6aebff96da8433c88e563cb7f0ff6a9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#TastingMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Método de cata</rdfs:label>
+    <rdfs:label xml:lang="en">Tasting method</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
+    <rdfs:comment xml:lang="es">Procedimiento de evaluación documentado.</rdfs:comment>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Taster"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#TastingSession"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Ingredient"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#QualityAttribute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Atributo de calidad percibida</rdfs:label>
+    <rdfs:label xml:lang="en">Perceived quality attribute</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/chocolate-tasting#SensoryAttribute"/>
+    <rdfs:comment xml:lang="es">Puntuación hedónica o de calidad; alto significa mejor según el protocolo.</rdfs:comment>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#IntensityAttribute"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#IntensityAttribute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Atributo de intensidad</rdfs:label>
+    <rdfs:label xml:lang="en">Intensity attribute</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/chocolate-tasting#SensoryAttribute"/>
+    <rdfs:comment xml:lang="es">Puntuación de intensidad; alto no significa necesariamente mejor.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#SensoryAttribute">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Atributo sensorial</rdfs:label>
+    <rdfs:label xml:lang="en">Sensory attribute</rdfs:label>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/sosa/ObservableProperty"/>
+    <rdfs:comment xml:lang="es">Dimensión sensorial observable en un producto.</rdfs:comment>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#TastingMethod"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Taster"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#TastingSession"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Ingredient"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#usesMethod">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">usa método</rdfs:label>
+    <rdfs:label xml:lang="en">uses method</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/chocolate-tasting#SensoryEvaluation"/>
+    <rdfs:range rdf:resource="https://example.org/chocolate-tasting#TastingMethod"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/usedProcedure"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#hasEvaluation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">incluye evaluación</rdfs:label>
+    <rdfs:label xml:lang="en">has evaluation</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/chocolate-tasting#TastingSession"/>
+    <rdfs:range rdf:resource="https://example.org/chocolate-tasting#SensoryEvaluation"/>
+    <owl:inverseOf rdf:resource="https://example.org/chocolate-tasting#inSession"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ne70f827c09ed4df988e7b0c3615dda68">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <owl:intersectionOf rdf:nodeID="Nb6858abc5bc844c09626bf9395c193e7"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting/SensoryEvaluation">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <dcterms:title xml:lang="es">Evaluación sensorial</dcterms:title>
+    <dcterms:title xml:lang="en">Sensory evaluation</dcterms:title>
+    <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
+    <rdfs:comment xml:lang="en">This work is licensed under the Creative Commons Attribution 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/ or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</rdfs:comment>
+    <owl:versionInfo>2.0.0-imports-pendientes-de-validacion</owl:versionInfo>
+    <owl:imports rdf:resource="https://example.org/chocolate-tasting/ChocolateTasting"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N68063f2d860041168ac1e5adf333fd53">
+    <rdf:first rdf:nodeID="N6dbef8c46fea42ddb130ec2b57a26178"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#evaluatesChocolate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="es">evalúa chocolate</rdfs:label>
+    <rdfs:label xml:lang="en">evaluates chocolate</rdfs:label>
+    <rdfs:domain rdf:resource="https://example.org/chocolate-tasting#SensoryEvaluation"/>
+    <rdfs:range rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+    <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/hasFeatureOfInterest"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Ncac33875ec71496baf20d47b81c5a193">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:withRestrictions rdf:nodeID="Nf5e170e727124b8ca291c76c88bad3e3"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N05332fe62ef94225be75f1dab289cde6">
+    <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</xsd:minInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N7860380b5d6a4a9fb9118cfb5af2da47">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/chocolate-tasting#performedBy"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc5af29c2ae374292816ae848c88e30d9">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <owl:withRestrictions rdf:nodeID="N7af5634b51384213a69e1f047be97d31"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N312e59bb50254ca4a9e3b530110014f8">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/chocolate-tasting#inSession"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nf5e170e727124b8ca291c76c88bad3e3">
+    <rdf:first rdf:nodeID="Na77a17168daa4eaaa1807a84bf4c9de5"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N03cccf950ae7483ebab393c231d8c691">
+    <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">10.0</xsd:maxInclusive>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N843e562e973141e0b932be4901cf81a6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/chocolate-tasting#hasScore"/>
+    <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#Taster">
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#TastingSession"/>
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Ingredient"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="N6dbef8c46fea42ddb130ec2b57a26178">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:onProperty rdf:resource="https://example.org/chocolate-tasting#hasCocoaPercentage"/>
+    <owl:someValuesFrom rdf:nodeID="Ncac33875ec71496baf20d47b81c5a193"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#ScoreValue">
+    <rdf:type rdf:resource="http://www.w3.org/2000/01/rdf-schema#Datatype"/>
+    <owl:equivalentClass rdf:nodeID="Nc5af29c2ae374292816ae848c88e30d9"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#HighCocoaChocolate">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="es">Chocolate con más del 70 % de cacao</rdfs:label>
+    <rdfs:label xml:lang="en">Chocolate with over 70% cocoa</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+    <rdfs:comment xml:lang="es">Clase definida por porcentaje estrictamente superior a 70.</rdfs:comment>
+    <owl:equivalentClass rdf:nodeID="Ne70f827c09ed4df988e7b0c3615dda68"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nb6858abc5bc844c09626bf9395c193e7">
+    <rdf:first rdf:resource="https://example.org/chocolate-tasting#Chocolate"/>
+    <rdf:rest rdf:nodeID="N68063f2d860041168ac1e5adf333fd53"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Na77a17168daa4eaaa1807a84bf4c9de5">
+    <xsd:minExclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">70.0</xsd:minExclusive>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="Nc6aebff96da8433c88e563cb7f0ff6a9">
+    <rdf:first rdf:nodeID="N03cccf950ae7483ebab393c231d8c691"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://example.org/chocolate-tasting#TastingSession">
+    <owl:disjointWith rdf:resource="https://example.org/chocolate-tasting#Ingredient"/>
+  </rdf:Description>
+</rdf:RDF>
