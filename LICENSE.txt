@@ -1,11 +1,30 @@
-Desarrollo propio: Creative Commons Attribution 4.0 International (CC BY 4.0).
-This work is licensed under the Creative Commons Attribution 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/ or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
-Texto legal: https://creativecommons.org/licenses/by/4.0/legalcode
-Autoría: completar la atribución académica con los datos reales del estudiante; no se ha inventado un nombre.
+# LICENSE AND ATTRIBUTION
 
-Recursos externos referenciados (no se redistribuyen sus ontologías completas):
-FoodOn — FoodOn Consortium, CC BY 4.0, https://github.com/FoodOntology/foodon/blob/master/LICENSE.txt
-SOSA — W3C y autores de Semantic Sensor Network Ontology, https://www.w3.org/TR/vocab-ssn-2017/
-FOAF — Dan Brickley y Libby Miller, https://xmlns.com/foaf/spec/
-OntoLex-lemon — W3C Ontology-Lexica Community Group y autores, https://www.w3.org/2016/05/ontolex/
-Se respetan las condiciones originales de los recursos externos; la licencia anterior se aplica al desarrollo propio, no modifica licencias de terceros.
+**Project:** Development of an Ontology Network for Chocolate Tasting
+
+**Author:** Samuel Axel Zander Marzano  
+**Institution:** Universidad Internacional Menéndez Pelayo (UIMP)  
+**Academic Year:** 2026–2027  
+**License:** Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+This work is licensed under the Creative Commons Attribution 4.0 International License. To view a copy of this license, visit http://creativecommons.org/licenses/by/4.0/ or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.
+
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+## External ontological resources
+
+The ontology network reuses and references the following external resources:
+
+- **FoodOn** — FoodOn Consortium, CC BY 4.0.  
+  https://github.com/FoodOntology/foodon/blob/master/LICENSE.txt
+
+- **SOSA** — W3C and authors of the Semantic Sensor Network Ontology.  
+  https://www.w3.org/TR/vocab-ssn-2017/
+
+- **FOAF** — Dan Brickley and Libby Miller.  
+  https://xmlns.com/foaf/spec/
+
+- **OntoLex-lemon (including VarTrans and LIME)** — W3C Ontology-Lexica Community Group and contributors.  
+  https://www.w3.org/2016/05/ontolex/
+
+All external resources remain subject to their original licensing terms. The CC BY 4.0 license declared above applies exclusively to the original contributions of this project and does not modify or replace third-party licenses.
